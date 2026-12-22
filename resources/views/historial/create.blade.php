@@ -54,6 +54,7 @@
             @include('historial.partials._info-paciente')
             @include('historial.partials._datos-consulta')
             
+            @include('historial.partials._antecedentes-patologicos')
             @include('historial.partials._antecedentes-no-patologicos')
             @include('historial.partials._antecedentes-familiares')
             @include('historial.partials._gineco-obstetricos')
