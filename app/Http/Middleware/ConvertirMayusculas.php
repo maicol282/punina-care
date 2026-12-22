@@ -34,10 +34,19 @@ class ConvertirMayusculas
         'timestamp',                // Timestamp encriptado (login)
         'g-recaptcha-response',     // Captcha
         'website',                  // Honeypot
+        'role',                     // Roles en JSON (IA: user/assistant)
+        'content',                  // Contenido de chat IA
+        'estado',                   // Estados en minúsculas (telemedicina, etc.)
+        'tipo_paciente',            // Select existente/nuevo (telemedicina)
+        'genero',                   // M, F, Otro
     ];
 
     public function handle(Request $request, Closure $next): Response
     {
+        if ($request->is('asistente-ia/chat')) {
+            return $next($request);
+        }
+
         if ($request->isMethod('POST') || $request->isMethod('PUT') || $request->isMethod('PATCH')) {
             $input = $request->all();
             $input = $this->convertirMayusculas($input);
