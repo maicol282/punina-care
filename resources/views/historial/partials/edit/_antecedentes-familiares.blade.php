@@ -1,9 +1,9 @@
         <div class="card mb-4 shadow-sm">
             <div class="card-header bg-white py-3">
-                <i class="fas fa-users me-2 text-primary"></i> Antecedentes Familiares
+                <i class="fas fa-users me-2 text-primary"></i> Antecedentes Familiares <span class="badge bg-info text-dark ms-2">Por Grado de Consanguinidad</span>
             </div>
             <div class="card-body">
-                <p class="text-muted small mb-3">Marque las enfermedades que tiene algún familiar directo (padres, hermanos, hijos)</p>
+                <div class="alert alert-light border small py-2 mb-3"><strong>1er grado:</strong> Padres, hijos, hermanos &nbsp;|&nbsp; <strong>2do grado:</strong> Abuelos, tíos, nietos, sobrinos &nbsp;|&nbsp; <strong>3er grado:</strong> Primos, bisabuelos</div>
                 <div class="row g-3">
                     @php
                         $familiares = [
@@ -28,6 +28,12 @@
                                 <input class="form-check-input familiar-checkbox" type="checkbox" name="{{ $key }}" id="{{ $key }}" value="1" {{ old($key, $historial->$key) ? 'checked' : '' }}>
                                 <label class="form-check-label" for="{{ $key }}">{{ $label }}</label>
                             </div>
+                        <select class="form-select form-select-sm mt-1 familiar-grado d-none" data-for="{{ $key }}" data-label="{{ $label }}">
+                            <option value="">-- Grado --</option>
+                            <option value="1er grado">1er grado (padres/hijos/hermanos)</option>
+                            <option value="2do grado">2do grado (abuelos/tíos/nietos/sobrinos)</option>
+                            <option value="3er grado">3er grado (primos/bisabuelos)</option>
+                        </select>
                         </div>
                     @endforeach
                     
@@ -40,8 +46,54 @@
                     
                     <div class="col-md-12">
                         <label class="form-label fw-semibold">Observaciones de Antecedentes Familiares</label>
-                        <textarea name="antecedentes_familiares" class="form-control" rows="2" placeholder="Detalle adicional de antecedentes familiares...">{{ old('antecedentes_familiares', $historial->antecedentes_familiares) }}</textarea>
+                        <textarea name="antecedentes_familiares" id="antecedentes_familiares" class="form-control" rows="2" placeholder="Detalle adicional de antecedentes familiares...">{{ old('antecedentes_familiares', $historial->antecedentes_familiares) }}</textarea>
                     </div>
                 </div>
             </div>
         </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const checkboxes = document.querySelectorAll('.familiar-checkbox');
+    const grados = document.querySelectorAll('.familiar-grado');
+    const noRefiere = document.getElementById('familiares_no_refiere');
+    const obs = document.getElementById('antecedentes_familiares');
+
+    function syncSelect(cb) {
+        const select = document.querySelector(`.familiar-grado[data-for="${cb.id}"]`);
+        if (!select) return;
+        select.classList.toggle('d-none', !cb.checked);
+        if (!cb.checked) select.value = '';
+    }
+
+    checkboxes.forEach(cb => {
+        syncSelect(cb);
+        cb.addEventListener('change', function () {
+            syncSelect(this);
+            if (this.checked && noRefiere) noRefiere.checked = false;
+        });
+    });
+
+    grados.forEach(sel => {
+        sel.addEventListener('change', function () {
+            if (!obs || !this.value) return;
+            const label = this.dataset.label || this.dataset.for;
+            const entrada = `${label} (${this.value})`;
+            if (!obs.value.includes(entrada)) {
+                obs.value = obs.value.trim() ? `${obs.value.trim()}; ${entrada}` : entrada;
+            }
+        });
+    });
+
+    if (noRefiere) {
+        noRefiere.addEventListener('change', function () {
+            if (this.checked) {
+                checkboxes.forEach(cb => {
+                    cb.checked = false;
+                    syncSelect(cb);
+                });
+            }
+        });
+    }
+});
+</script>

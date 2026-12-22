@@ -6,7 +6,13 @@
                 <span class="fw-semibold">Exploración Física</span>
                 <span class="badge bg-secondary ms-2">SP = Sin evidencia patológica | CP = Con evidencia patológica</span>
             </div>
-            <small class="text-muted">
+            <div class="d-flex align-items-center gap-2">
+                <span id="contador_cp" class="badge bg-success">0 CP</span>
+                <button type="button" id="btn_todos_sp" class="btn btn-outline-success btn-sm py-0 px-2" title="Marcar todas las regiones como Sin Evidencia Patológica">
+                    <i class="fas fa-check-double me-1"></i>Todos SP
+                </button>
+            </div>
+            <small class="text-muted d-none d-md-inline">
                 <i class="fas fa-info-circle text-info me-1"></i>
                 <span data-bs-toggle="tooltip" title="Seleccione CP para registrar hallazgos anormales. SP indica que no hay evidencia patológica.">
                     Seleccione CP para agregar observaciones
@@ -82,3 +88,53 @@
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const radios = document.querySelectorAll('.exploracion-radio');
+    const contador = document.getElementById('contador_cp');
+    const btnTodosSp = document.getElementById('btn_todos_sp');
+
+    function actualizarEstadoExploracion() {
+        let totalCp = 0;
+        radios.forEach(r => {
+            if (!r.checked) return;
+            const card = r.closest('.border.rounded-3');
+            if (r.value === 'CP') {
+                totalCp++;
+                if (card) {
+                    card.style.borderColor = '#dc3545';
+                    card.style.background = '#fff5f5';
+                }
+            } else {
+                if (card) {
+                    card.style.borderColor = '#e0e7ff';
+                    card.style.background = '#fafcff';
+                }
+            }
+        });
+        if (contador) {
+            contador.textContent = `${totalCp} CP`;
+            contador.className = totalCp > 0 ? 'badge bg-danger' : 'badge bg-success';
+        }
+    }
+
+    radios.forEach(r => r.addEventListener('change', actualizarEstadoExploracion));
+
+    if (btnTodosSp) {
+        btnTodosSp.addEventListener('click', function () {
+            document.querySelectorAll('.exploracion-radio[value="SP"]').forEach(r => {
+                r.checked = true;
+                const target = document.getElementById(r.dataset.target);
+                if (target) {
+                    target.style.display = 'none';
+                    target.value = '';
+                }
+            });
+            actualizarEstadoExploracion();
+        });
+    }
+
+    actualizarEstadoExploracion();
+});
+</script>
