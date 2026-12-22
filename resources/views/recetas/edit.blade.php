@@ -102,19 +102,7 @@
                         </div>
                         <div class="col-md-4">
                             <label class="form-label fw-semibold">Vía de Administración</label>
-                            <select name="receta_medicamentos[{{ $index }}][via]" class="form-select form-select-sm">
-                                <option value="">Seleccione</option>
-                                <option value="Oral" {{ ($med['via'] ?? '') == 'Oral' ? 'selected' : '' }}>Oral</option>
-                                <option value="Intravenosa" {{ ($med['via'] ?? '') == 'Intravenosa' ? 'selected' : '' }}>Intravenosa</option>
-                                <option value="Intramuscular" {{ ($med['via'] ?? '') == 'Intramuscular' ? 'selected' : '' }}>Intramuscular</option>
-                                <option value="Subcutánea" {{ ($med['via'] ?? '') == 'Subcutánea' ? 'selected' : '' }}>Subcutánea</option>
-                                <option value="Tópica" {{ ($med['via'] ?? '') == 'Tópica' ? 'selected' : '' }}>Tópica</option>
-                                <option value="Sublingual" {{ ($med['via'] ?? '') == 'Sublingual' ? 'selected' : '' }}>Sublingual</option>
-                                <option value="Rectal" {{ ($med['via'] ?? '') == 'Rectal' ? 'selected' : '' }}>Rectal</option>
-                                <option value="Inhalatoria" {{ ($med['via'] ?? '') == 'Inhalatoria' ? 'selected' : '' }}>Inhalatoria</option>
-                                <option value="Intraósea" {{ ($med['via'] ?? '') == 'Intraósea' ? 'selected' : '' }}>Intraósea</option>
-                                <option value="Ocular" {{ ($med['via'] ?? '') == 'Ocular' ? 'selected' : '' }}>Ocular</option>
-                            </select>
+                            <input type="text" name="receta_medicamentos[{{ $index }}][via]" class="form-control form-control-sm" list="listaVias" value="{{ $med['via'] ?? '' }}" placeholder="Seleccionar o escribir...">
                         </div>
                         <div class="col-md-4">
                             <label class="form-label fw-semibold">Dosis</label>
@@ -237,6 +225,18 @@
         </form>
     </div>
 </div>
+<datalist id="listaVias">
+    <option value="Oral">
+    <option value="Intravenosa">
+    <option value="Intramuscular">
+    <option value="Subcutánea">
+    <option value="Tópica">
+    <option value="Sublingual">
+    <option value="Rectal">
+    <option value="Inhalatoria">
+    <option value="Intraósea">
+    <option value="Ocular">
+</datalist>
 @endsection
 @push('scripts')
 <script>
@@ -275,19 +275,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 <div class="col-md-4">
                     <label class="form-label fw-semibold">Vía de Administración</label>
-                    <select name="receta_medicamentos[${newIndex}][via]" class="form-select form-select-sm">
-                        <option value="">Seleccione</option>
-                        <option value="Oral">Oral</option>
-                        <option value="Intravenosa">Intravenosa</option>
-                        <option value="Intramuscular">Intramuscular</option>
-                        <option value="Subcutánea">Subcutánea</option>
-                        <option value="Tópica">Tópica</option>
-                        <option value="Sublingual">Sublingual</option>
-                        <option value="Rectal">Rectal</option>
-                        <option value="Inhalatoria">Inhalatoria</option>
-                                    <option value="Intraósea">Intraósea</option>
-                                    <option value="Ocular">Ocular</option>
-                    </select>
+                    <input type="text" name="receta_medicamentos[${newIndex}][via]" class="form-control form-control-sm" list="listaVias" placeholder="Seleccionar o escribir...">
                 </div>
                 <div class="col-md-4">
                     <label class="form-label fw-semibold">Dosis</label>

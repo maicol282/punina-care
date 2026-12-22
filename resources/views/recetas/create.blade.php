@@ -97,19 +97,7 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fw-semibold">Vía de Administración</label>
-                                <select name="receta_medicamentos[0][via]" class="form-select form-select-sm">
-                                    <option value="">Seleccione</option>
-                                    <option value="Oral">Oral</option>
-                                    <option value="Intravenosa">Intravenosa</option>
-                                    <option value="Intramuscular">Intramuscular</option>
-                                    <option value="Subcutánea">Subcutánea</option>
-                                    <option value="Tópica">Tópica</option>
-                                    <option value="Sublingual">Sublingual</option>
-                                    <option value="Rectal">Rectal</option>
-                                    <option value="Inhalatoria">Inhalatoria</option>
-                                    <option value="Intraósea">Intraósea</option>
-                                    <option value="Ocular">Ocular</option>
-                                </select>
+                                <input type="text" name="receta_medicamentos[0][via]" class="form-control form-control-sm" list="listaVias" placeholder="Seleccionar o escribir...">
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fw-semibold">Dosis <span class="text-danger">*</span></label>
@@ -301,19 +289,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 <div class="col-md-4">
                     <label class="form-label fw-semibold">Vía de Administración</label>
-                    <select name="receta_medicamentos[${newIndex}][via]" class="form-select form-select-sm">
-                        <option value="">Seleccione</option>
-                        <option value="Oral">Oral</option>
-                        <option value="Intravenosa">Intravenosa</option>
-                        <option value="Intramuscular">Intramuscular</option>
-                        <option value="Subcutánea">Subcutánea</option>
-                        <option value="Tópica">Tópica</option>
-                        <option value="Sublingual">Sublingual</option>
-                        <option value="Rectal">Rectal</option>
-                        <option value="Inhalatoria">Inhalatoria</option>
-                                    <option value="Intraósea">Intraósea</option>
-                                    <option value="Ocular">Ocular</option>
-                    </select>
+                    <input type="text" name="receta_medicamentos[${newIndex}][via]" class="form-control form-control-sm" list="listaVias" placeholder="Seleccionar o escribir...">
                 </div>
                 <div class="col-md-4">
                     <label class="form-label fw-semibold">Dosis <span class="text-danger">*</span></label>
@@ -454,4 +430,16 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 @endpush
+<datalist id="listaVias">
+    <option value="Oral">
+    <option value="Intravenosa">
+    <option value="Intramuscular">
+    <option value="Subcutánea">
+    <option value="Tópica">
+    <option value="Sublingual">
+    <option value="Rectal">
+    <option value="Inhalatoria">
+    <option value="Intraósea">
+    <option value="Ocular">
+</datalist>
 @endsection
