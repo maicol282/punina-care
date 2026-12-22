@@ -67,8 +67,8 @@ class CitaController extends Controller
             'historial_clinico_id' => $validated['historial_clinico_id'],
             'fecha_seguimiento' => now()->toDateString(),
             'proxima_cita' => $validated['proxima_cita'],
-            'evolucion' => $validated['evolucion'] ?: 'Cita programada desde calendario',
-            'recomendaciones' => $validated['recomendaciones'] ?: 'Ninguna',
+            'evolucion' => !empty($validated['evolucion']) ? $validated['evolucion'] : 'Cita programada desde calendario',
+            'recomendaciones' => !empty($validated['recomendaciones']) ? $validated['recomendaciones'] : 'Ninguna',
         ]);
 
         return response()->json([
