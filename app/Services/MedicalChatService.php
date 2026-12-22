@@ -15,7 +15,7 @@ class MedicalChatService
 
     public function __construct()
     {
-        $this->apiKey = config('services.groq.key', env('GROQ_API_KEY'));
+        $this->apiKey = (string) (config('services.groq.key') ?: env('GROQ_API_KEY', ''));
     }
 
     /**
