@@ -112,6 +112,8 @@
                                 <option value="Sublingual" {{ ($med['via'] ?? '') == 'Sublingual' ? 'selected' : '' }}>Sublingual</option>
                                 <option value="Rectal" {{ ($med['via'] ?? '') == 'Rectal' ? 'selected' : '' }}>Rectal</option>
                                 <option value="Inhalatoria" {{ ($med['via'] ?? '') == 'Inhalatoria' ? 'selected' : '' }}>Inhalatoria</option>
+                                <option value="Intraósea" {{ ($med['via'] ?? '') == 'Intraósea' ? 'selected' : '' }}>Intraósea</option>
+                                <option value="Ocular" {{ ($med['via'] ?? '') == 'Ocular' ? 'selected' : '' }}>Ocular</option>
                             </select>
                         </div>
                         <div class="col-md-4">
@@ -208,7 +210,7 @@
             <div class="row g-3 mt-3">
                 <div class="col-md-6">
                     <label class="form-label fw-semibold">Fecha de Emisión</label>
-                    <input type="date" name="receta_fecha_emision" class="form-control" value="{{ $receta->fecha_emision->format('Y-m-d') }}">
+                    <input type="date" name="fecha_emision" required class="form-control" value="{{ $receta->fecha_emision->format('Y-m-d') }}">
                 </div>
                 <div class="col-12">
                     <label class="form-label fw-semibold">Advertencias Generales</label>
@@ -283,6 +285,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         <option value="Sublingual">Sublingual</option>
                         <option value="Rectal">Rectal</option>
                         <option value="Inhalatoria">Inhalatoria</option>
+                                    <option value="Intraósea">Intraósea</option>
+                                    <option value="Ocular">Ocular</option>
                     </select>
                 </div>
                 <div class="col-md-4">

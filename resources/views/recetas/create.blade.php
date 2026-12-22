@@ -107,6 +107,8 @@
                                     <option value="Sublingual">Sublingual</option>
                                     <option value="Rectal">Rectal</option>
                                     <option value="Inhalatoria">Inhalatoria</option>
+                                    <option value="Intraósea">Intraósea</option>
+                                    <option value="Ocular">Ocular</option>
                                 </select>
                             </div>
                             <div class="col-md-4">
@@ -309,6 +311,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         <option value="Sublingual">Sublingual</option>
                         <option value="Rectal">Rectal</option>
                         <option value="Inhalatoria">Inhalatoria</option>
+                                    <option value="Intraósea">Intraósea</option>
+                                    <option value="Ocular">Ocular</option>
                     </select>
                 </div>
                 <div class="col-md-4">

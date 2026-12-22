@@ -108,14 +108,14 @@
                                     <i class="fas fa-file-pdf"></i>
                                 </a>
 
-                                @can('enviar recetas')
+                                @role('Administrador|Médico')
                                 <a href="{{ route('certificados.enviar', $certificado->id) }}" 
-                                   class="btn btn-sm btn-info text-white" 
-                                   title="Enviar por Correo"
+                                   class="btn btn-sm {{ $certificado->enviado ? 'btn-success' : 'btn-info' }} text-white" 
+                                   title="{{ $certificado->enviado ? 'Enviado (Reenviar por Correo)' : 'Enviar por Correo' }}"
                                    onclick="event.preventDefault(); var url = this.href; document.getElementById('modalEnviandoCorreo').classList.add('show'); document.getElementById('modalEnviandoCorreo').style.display='block'; var progressBar = document.getElementById('progressBarCorreo'); var width = 0; var interval = setInterval(function() { if (width >= 100) { clearInterval(interval); window.location.href = url; } else { width += 10; progressBar.style.width = width + '%'; progressBar.innerHTML = width + '%'; } }, 150);">
                                     <i class="fas fa-envelope"></i>
                                 </a>
-                                @endcan
+                                @endrole
 
                                 @if($certificado->enviado)
                                 <span class="badge bg-success ms-1" title="Enviado">Enviado</span>

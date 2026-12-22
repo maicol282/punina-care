@@ -16,6 +16,11 @@
                     <i class="fas fa-file-pdf me-1"></i> Imprimir PDF
                 </a>
                 @role('Administrador|Médico')
+                <a href="{{ route('certificados.enviar', $certificado->id) }}" class="btn {{ $certificado->enviado ? 'btn-success' : 'btn-info' }} text-white" onclick="return confirm('¿Enviar certificado al correo del paciente?')">
+                    <i class="fas fa-envelope me-1"></i> {{ $certificado->enviado ? 'Enviado (Reenviar)' : 'Enviar por Correo' }}
+                </a>
+                @endrole
+                @role('Administrador|Médico')
                 <a href="{{ route('certificados.edit', $certificado) }}" class="btn btn-warning">
                     <i class="fas fa-edit me-1"></i> Editar
                 </a>
