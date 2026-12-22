@@ -108,10 +108,11 @@ document.addEventListener('DOMContentLoaded', function() {
         showLoading();
 
         // Enviar petición
-        fetch('{{ route("ia.chat") }}', {
+        fetch('{{ route("ia.chat", [], false) }}', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
+                'Accept': 'application/json',
                 'X-CSRF-TOKEN': '{{ csrf_token() }}'
             },
             body: JSON.stringify({
@@ -119,7 +120,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 paciente_id: pacienteSelect.value || null
             })
         })
-        .then(response => response.json())
+        .then(async response => {
+            const text = await response.text();
+            let data = {};
+            try { data = JSON.parse(text); } catch (e) {}
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${data.error || data.message || text.slice(0, 120)}`);
+            }
+            return data;
+        })
         .then(data => {
             removeLoading();
             if (data.error) {
@@ -131,7 +140,8 @@ document.addEventListener('DOMContentLoaded', function() {
         })
         .catch(error => {
             removeLoading();
-            addMessage('assistant', '❌ Error de conexión. Intenta de nuevo.');
+            addMessage('assistant', '❌ ' + error.message);
+            console.error('IA chat error:', error);
         });
     });
 });
