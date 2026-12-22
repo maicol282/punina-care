@@ -285,6 +285,9 @@
                     <span class="badge bg-white text-primary ms-2" id="totalCitas">0</span>
                 </h5>
                 <div>
+                    <button type="button" class="btn btn-success btn-sm fw-semibold me-2" data-bs-toggle="modal" data-bs-target="#nuevaCitaModal">
+                        <i class="fas fa-plus me-1"></i> Nueva Cita
+                    </button>
                     <a href="{{ route('citas.index') }}" class="btn btn-light btn-sm text-primary fw-semibold">
                         <i class="fas fa-list me-1"></i> Ver Lista
                     </a>
@@ -332,6 +335,52 @@
         </div>
     </div>
 </div>
+
+<!-- ===== MODAL NUEVA CITA ===== -->
+<div class="modal fade" id="nuevaCitaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header-custom d-flex justify-content-between align-items-center">
+                <h5 class="modal-title mb-0">
+                    <i class="fas fa-calendar-plus me-2"></i> Agendar Nueva Cita
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="formNuevaCita">
+                @csrf
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Paciente</label>
+                        <select name="historial_clinico_id" id="nueva_historial_id" class="form-select" required>
+                            <option value="">-- Seleccionar paciente --</option>
+                            @foreach($historiales as $h)
+                                @if($h->paciente)
+                                    <option value="{{ $h->id }}">
+                                        {{ $h->paciente->nombre_completo }} ({{ $h->paciente->cedula ?? 'S/C' }})
+                                    </option>
+                                @endif
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Fecha de la Cita</label>
+                        <input type="date" name="proxima_cita" id="nueva_proxima_cita" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Motivo / Nota</label>
+                        <textarea name="evolucion" id="nueva_evolucion" class="form-control" rows="2" placeholder="Control, seguimiento, entrega de resultados..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary-custom">
+                        <i class="fas fa-save me-1"></i> Guardar Cita
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection
 
 @push('styles')
@@ -368,6 +417,10 @@
                 listWeek: 'Lista'
             },
             events: '{{ route("citas.eventos") }}',
+            dateClick: function(info) {
+                document.getElementById('nueva_proxima_cita').value = info.dateStr;
+                new bootstrap.Modal(document.getElementById('nuevaCitaModal')).show();
+            },
             eventClick: function(info) {
                 const evento = info.event;
                 const ext = evento.extendedProps || {};
@@ -447,6 +500,28 @@
                         </div>
                     </div>
 
+                    <!-- Reprogramar / Quitar Cita -->
+                    <hr class="my-3">
+                    <div class="bg-light rounded-3 p-3">
+                        <div class="fw-semibold small text-primary mb-2">
+                            <i class="fas fa-edit me-1"></i> Reprogramar o Quitar Cita
+                        </div>
+                        <div class="row g-2 align-items-end">
+                            <div class="col-md-6">
+                                <label class="form-label small mb-1">Nueva fecha</label>
+                                <input type="date" id="edit_proxima_cita" class="form-control form-control-sm" value="${ext.fecha_iso || ''}">
+                            </div>
+                            <div class="col-md-6 d-flex gap-2">
+                                <button type="button" class="btn btn-primary-custom btn-sm flex-fill" onclick="window.reprogramarCita(${evento.id})">
+                                    <i class="fas fa-save me-1"></i> Actualizar
+                                </button>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="window.eliminarCita(${evento.id})" title="Quitar del calendario">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Medicamento -->
                     <div class="detail-row">
                         <div class="detail-icon detail-icon-red">
@@ -493,6 +568,83 @@
         });
 
         calendar.render();
+    
+        // Guardar nueva cita
+        const formNueva = document.getElementById('formNuevaCita');
+        if (formNueva) {
+            formNueva.addEventListener('submit', function(e) {
+                e.preventDefault();
+                fetch('{{ route("citas.store") }}', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        historial_clinico_id: document.getElementById('nueva_historial_id').value,
+                        proxima_cita: document.getElementById('nueva_proxima_cita').value,
+                        evolucion: document.getElementById('nueva_evolucion').value
+                    })
+                })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.ok) {
+                        bootstrap.Modal.getInstance(document.getElementById('nuevaCitaModal')).hide();
+                        formNueva.reset();
+                        calendar.refetchEvents();
+                    } else {
+                        alert(data.message || 'No se pudo guardar la cita.');
+                    }
+                })
+                .catch(() => alert('Error al agendar la cita.'));
+            });
+        }
+
+        window.reprogramarCita = function(id) {
+            const fecha = document.getElementById('edit_proxima_cita').value;
+            if (!fecha) return alert('Seleccione una fecha válida.');
+            fetch(`/citas/${id}`, {
+                method: 'PUT',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ proxima_cita: fecha })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.ok) {
+                    bootstrap.Modal.getInstance(document.getElementById('citaModal')).hide();
+                    calendar.refetchEvents();
+                } else {
+                    alert(data.message || 'No se pudo actualizar la cita.');
+                }
+            })
+            .catch(() => alert('Error al reprogramar la cita.'));
+        };
+
+        window.eliminarCita = function(id) {
+            if (!confirm('¿Quitar esta cita del calendario?')) return;
+            fetch(`/citas/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json'
+                }
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.ok) {
+                    bootstrap.Modal.getInstance(document.getElementById('citaModal')).hide();
+                    calendar.refetchEvents();
+                } else {
+                    alert(data.message || 'No se pudo eliminar la cita.');
+                }
+            })
+            .catch(() => alert('Error al eliminar la cita.'));
+        };
     });
 </script>
 @endpush

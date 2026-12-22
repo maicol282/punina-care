@@ -201,6 +201,9 @@ Route::get('/pacientes/exportar-facturacion', [App\Http\Controllers\PacienteCont
     // =====================================================================
     Route::get('/citas', [CitaController::class, 'index'])->name('citas.index');
     Route::get('/citas/eventos', [CitaController::class, 'getEventos'])->name('citas.eventos');
+    Route::post('/citas', [CitaController::class, 'store'])->name('citas.store');
+    Route::put('/citas/{seguimiento}', [CitaController::class, 'update'])->name('citas.update');
+    Route::delete('/citas/{seguimiento}', [CitaController::class, 'destroy'])->name('citas.destroy');
 
     // =====================================================================
     // 11. CIE-10
