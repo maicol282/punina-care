@@ -62,17 +62,21 @@
                             </td>
                             <td>
                                 <div class="btn-group">
+    @role('Administrador|Médico')
     <a href="{{ route('recetas.edit', $receta->id) }}" class="btn btn-sm btn-warning" title="Editar receta" data-bs-toggle="tooltip">
         <i class="fas fa-edit"></i>
     </a>
+    @endrole
     <a href="{{ route('recetas.imprimir', $receta->id) }}" class="btn btn-sm btn-secondary" target="_blank" title="Imprimir receta en PDF" data-bs-toggle="tooltip">
         <i class="fas fa-file-pdf"></i>
     </a>
+    @role('Administrador|Médico')
     <button type="button" class="btn btn-sm btn-danger"
             onclick="confirmDelete(event, 'delete-form-{{ $receta->id }}')"
             title="Eliminar receta" data-bs-toggle="tooltip">
         <i class="fas fa-trash"></i>
     </button>
+    @endrole
 </div>
                             </td>
                         </tr>

@@ -112,7 +112,7 @@
                 </a>
             </li>
             @endrole
-            @role('Administrador|Médico')
+            @role('Administrador|Médico|Enfermero|Recepcionista')
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('citas.*') ? 'active' : '' }}" href="{{ route('citas.index') }}">
                     <i class="fas fa-calendar-alt"></i>

@@ -48,12 +48,14 @@
                             <a href="{{ route('recetas.imprimir', $receta->id) }}" target="_blank" class="btn btn-sm btn-danger text-white">
                                 <i class="fas fa-file-pdf me-1"></i> PDF
                             </a>
+                            @role('Administrador|Médico')
                             <a href="{{ route('recetas.enviar', $receta) }}" class="btn btn-sm btn-info text-white" onclick="return confirm('¿Enviar receta al paciente?')">
                                 <i class="fas fa-envelope me-1"></i> Enviar
                             </a>
                             <a href="{{ route('recetas.edit', $receta) }}" class="btn btn-sm btn-warning text-dark">
                                 <i class="fas fa-edit me-1"></i> Editar
                             </a>
+                            @endrole
                         </div>
                     </div>
                 </div>

@@ -1,4 +1,4 @@
-@role('Administrador|Médico')
+@role('Administrador|Médico|Enfermero|Recepcionista')
 <div class="card mt-3 facturacion-field" id="facturacion-card">
     <div class="card-header bg-white d-flex justify-content-between align-items-center">
         <h6 class="mb-0"><i class="fas fa-file-invoice-dollar me-2 text-primary"></i>Datos de Facturación</h6>
@@ -80,6 +80,7 @@
 
             <!-- Precio de consulta -->
             <div class="col-md-6 mb-3">
+                @role('Administrador')
                 <label for="precio_consulta" class="form-label">Precio de Consulta</label>
                 <div class="input-group">
                     <span class="input-group-text">$</span>
@@ -88,6 +89,7 @@
                         value="{{ old('precio_consulta') }}" placeholder="0.00">
                     @error('precio_consulta')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
+                @endrole
             </div>
 
             <!-- Pagado -->

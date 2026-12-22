@@ -1,5 +1,9 @@
 @php
-    $medico = auth()->user() ?? App\Models\User::where('name', $documento->doctor ?? '')->first();
+    $nombreDoctor = $receta->historialClinico->doctor ?? ($documento->doctor ?? ($certificado->historialClinico->doctor ?? ''));
+    $medico = $nombreDoctor ? App\Models\User::where('name', $nombreDoctor)->first() : null;
+    if (!$medico && auth()->check() && !auth()->user()->hasRole(['Enfermero', 'Recepcionista'])) {
+        $medico = auth()->user();
+    }
     $tieneFirmaDigital = $medico && $medico->certificado_p12;
     $tieneFirmaManual = $medico && $medico->firma_path;
 @endphp

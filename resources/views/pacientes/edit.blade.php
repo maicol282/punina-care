@@ -176,7 +176,7 @@
                     </div>
                 </div>
             </div>
-            @role('Administrador|Médico')
+            @role('Administrador|Médico|Enfermero|Recepcionista')
             <!-- ==================== TARJETA DE FACTURACIÓN (SRI ECUADOR) ==================== -->
                     <div class="card">
                         <div class="card-header bg-white">
@@ -218,6 +218,7 @@
                                     @error('email_facturacion')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
                                 <div class="col-md-6 mb-3">
+                                    @role('Administrador')
                                     <label for="precio_consulta" class="form-label">Precio de Consulta</label>
                                     <div class="input-group">
                                         <span class="input-group-text">$</span>
@@ -226,6 +227,7 @@
                                                value="{{ old('precio_consulta', $paciente->precio_consulta) }}" placeholder="0.00">
                                         @error('precio_consulta')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     </div>
+                                    @endrole
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label for="fecha_emision_factura" class="form-label">Fecha de Emisión de Factura</label>
