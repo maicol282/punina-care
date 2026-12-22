@@ -2,6 +2,10 @@
             <div class="card-header bg-white py-3">
                 <i class="fas fa-notes-medical me-2 text-primary"></i> Antecedentes Personales Patológicos
                 <span class="badge bg-secondary ms-2">Haga clic en el interruptor para activar cada sección</span>
+                <div class="form-check form-switch float-end mb-0">
+                    <input class="form-check-input" type="checkbox" id="patologicos_no_refiere">
+                    <label class="form-check-label small text-muted" for="patologicos_no_refiere">No refiere</label>
+                </div>
             </div>
             <div class="card-body">
                 <div class="row g-3">
@@ -96,3 +100,32 @@
                 </div>
             </div>
         </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const noRefierePat = document.getElementById('patologicos_no_refiere');
+    const switches = document.querySelectorAll('.toggle-patologico');
+    const campos = document.querySelectorAll('.campo-patologico');
+
+    if (!noRefierePat) return;
+
+    noRefierePat.addEventListener('change', function () {
+        if (this.checked) {
+            switches.forEach(sw => {
+                sw.checked = false;
+                const target = document.getElementById(sw.dataset.target);
+                if (target) {
+                    target.style.display = 'none';
+                    target.value = '';
+                }
+            });
+        }
+    });
+
+    switches.forEach(sw => {
+        sw.addEventListener('change', function () {
+            if (this.checked) noRefierePat.checked = false;
+        });
+    });
+});
+</script>
