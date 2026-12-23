@@ -50,5 +50,5 @@
 @endsection
 @push('scripts')
 @include('historial.partials.edit._scripts')
+    @include('historial.partials._scripts-receta')
 @endpush
-@include('historial.partials._scripts-receta')
