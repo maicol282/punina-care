@@ -119,6 +119,12 @@
                                         <a href="https://talk.centromedicopuninacare.tech/join/{{ $consulta->sala_nombre }}" target="_blank" class="btn btn-success" title="Iniciar videollamada (MiroTalk)">
                                             <i class="fas fa-video"></i>
                                         </a>
+                                        <form action="{{ route('telemedicina.finalizar', $consulta) }}" method="POST" class="d-inline">
+                                            @csrf
+                                            <button type="submit" class="btn btn-primary" title="Finalizar consulta" onclick="return confirm('¿Marcar esta videollamada como finalizada?')">
+                                                <i class="fas fa-check-circle"></i>
+                                            </button>
+                                        </form>
                                     @endif
                                 </div>
                             </td>

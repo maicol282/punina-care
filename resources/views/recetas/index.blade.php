@@ -71,6 +71,11 @@
         <i class="fas fa-file-pdf"></i>
     </a>
     @role('Administrador|Médico')
+    <a href="{{ route('recetas.enviar', $receta->id) }}" class="btn btn-sm btn-info text-white" title="Enviar receta por correo" data-bs-toggle="tooltip">
+        <i class="fas fa-envelope"></i>
+    </a>
+    @endrole
+    @role('Administrador|Médico')
     <button type="button" class="btn btn-sm btn-danger"
             onclick="confirmDelete(event, 'delete-form-{{ $receta->id }}')"
             title="Eliminar receta" data-bs-toggle="tooltip">
