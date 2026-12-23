@@ -59,15 +59,6 @@
             @include('historial.partials._antecedentes-familiares')
             @include('historial.partials._gineco-obstetricos')
             @include('historial.partials._enfermedad-actual')
-            <div class="mb-3">
-                <label class="form-label fw-bold">Alergias a medicamentos</label>
-                <textarea name="alergias_patologicas" class="form-control" rows="2" placeholder="Penicilina, Ibuprofeno..."></textarea>
-            </div>
-            @include('historial.partials._signos-vitales')
-            @include('historial.partials._revision-sistemas')
-            @include('historial.partials._exploracion-fisica')
-            @include('historial.partials._estudios-complementarios')
-            @include('historial.partials._diagnosticos')
             @include('historial.partials._tratamiento')
             @include('historial.partials._observaciones')
             @include('historial.partials._botones-accion')
