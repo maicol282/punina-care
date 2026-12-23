@@ -112,7 +112,9 @@ class HistorialClinicoController extends Controller
             // Exploración Física
             $exploraciones = [
                 'cabeza', 'cuello', 'torax', 'abdomen', 'extremidades',
-                'neurologico', 'piel', 'columna', 'pelvis', 'axilas', 'mamas'
+                'neurologico', 'piel', 'columna', 'pelvis', 'axilas', 'mamas',
+                'ojos', 'oidos', 'nariz', 'boca', 'orofaringe',
+                'miembros_superiores', 'miembros_inferiores'
             ];
             
             foreach ($exploraciones as $campo) {
@@ -414,7 +416,9 @@ class HistorialClinicoController extends Controller
             // Exploración Física
             $exploraciones = [
                 'cabeza', 'cuello', 'torax', 'abdomen', 'extremidades',
-                'neurologico', 'piel', 'columna', 'pelvis', 'axilas', 'mamas'
+                'neurologico', 'piel', 'columna', 'pelvis', 'axilas', 'mamas',
+                'ojos', 'oidos', 'nariz', 'boca', 'orofaringe',
+                'miembros_superiores', 'miembros_inferiores'
             ];
             
             foreach ($exploraciones as $campo) {
