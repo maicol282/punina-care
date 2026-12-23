@@ -10,23 +10,23 @@
         <div class="row g-3">
             <div class="col-md-6">
                 <label class="form-label fw-semibold">Enfermedades crónicas o de base</label>
-                <textarea name="otros_patologicos" class="form-control campo-pat-simple" rows="2" placeholder="Hipertensión, diabetes, asma, hipotiroidismo...">{{ old('otros_patologicos', $historial->otros_patologicos) }}</textarea>
+                <textarea name="otros_patologicos" data-autocomplete="otros_patologicos" class="form-control campo-pat-simple" rows="2" placeholder="Hipertensión, diabetes, asma, hipotiroidismo...">{{ old('otros_patologicos', $historial->otros_patologicos) }}</textarea>
             </div>
             <div class="col-md-6">
                 <label class="form-label fw-semibold">Enfermedades infecciosas o de la infancia</label>
-                <textarea name="pulmonales" class="form-control campo-pat-simple" rows="2" placeholder="Varicela, sarampión, hepatitis, COVID-19...">{{ old('pulmonales', $historial->pulmonales) }}</textarea>
+                <textarea name="pulmonales" data-autocomplete="pulmonales" class="form-control campo-pat-simple" rows="2" placeholder="Varicela, sarampión, hepatitis, COVID-19...">{{ old('pulmonales', $historial->pulmonales) }}</textarea>
             </div>
             <div class="col-md-6">
                 <label class="form-label fw-semibold">Cirugías y hospitalizaciones</label>
-                <textarea name="hospitalizaciones" class="form-control campo-pat-simple" rows="2" placeholder="Describa cirugías o ingresos hospitalarios previos...">{{ old('hospitalizaciones', $historial->hospitalizaciones) }}</textarea>
+                <textarea name="hospitalizaciones" data-autocomplete="hospitalizaciones" class="form-control campo-pat-simple" rows="2" placeholder="Describa cirugías o ingresos hospitalarios previos...">{{ old('hospitalizaciones', $historial->hospitalizaciones) }}</textarea>
             </div>
             <div class="col-md-6">
                 <label class="form-label fw-semibold">Alergias</label>
-                <textarea name="alergias_patologicas" class="form-control campo-pat-simple" rows="2" placeholder="Medicamentos, alimentos, látex, ambientales...">{{ old('alergias_patologicas', $historial->alergias_patologicas) }}</textarea>
+                <textarea name="alergias_patologicas" data-autocomplete="alergias_patologicas" class="form-control campo-pat-simple" rows="2" placeholder="Medicamentos, alimentos, látex, ambientales...">{{ old('alergias_patologicas', $historial->alergias_patologicas) }}</textarea>
             </div>
             <div class="col-md-12">
                 <label class="form-label fw-semibold">Traumatismos y transfusiones</label>
-                <textarea name="transfusiones" class="form-control campo-pat-simple" rows="2" placeholder="Fracturas, accidentes, número y fecha de transfusiones...">{{ old('transfusiones', $historial->transfusiones) }}</textarea>
+                <textarea name="transfusiones" data-autocomplete="transfusiones" class="form-control campo-pat-simple" rows="2" placeholder="Fracturas, accidentes, número y fecha de transfusiones...">{{ old('transfusiones', $historial->transfusiones) }}</textarea>
             </div>
         </div>
     </div>

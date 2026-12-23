@@ -7,19 +7,19 @@
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">🍺 Alcohol</label>
-                        <textarea name="alcohol" class="form-control" rows="2" placeholder="Frecuencia, cantidad..."></textarea>
+                        <textarea name="alcohol" data-autocomplete="alcohol" class="form-control" rows="2" placeholder="Frecuencia, cantidad..."></textarea>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">🚬 Tabaquismo</label>
-                        <textarea name="tabaquismo" class="form-control" rows="2" placeholder="Cigarrillos/día..."></textarea>
+                        <textarea name="tabaquismo" data-autocomplete="tabaquismo" class="form-control" rows="2" placeholder="Cigarrillos/día..."></textarea>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">💊 Drogas</label>
-                        <textarea name="drogas" class="form-control" rows="2" placeholder="Tipo, frecuencia..."></textarea>
+                        <textarea name="drogas" data-autocomplete="drogas" class="form-control" rows="2" placeholder="Tipo, frecuencia..."></textarea>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">💉 Inmunizaciones</label>
-                        <textarea name="inmunizaciones" class="form-control" rows="2" placeholder="Vacunas, fechas..."></textarea>
+                        <textarea name="inmunizaciones" data-autocomplete="inmunizaciones" class="form-control" rows="2" placeholder="Vacunas, fechas..."></textarea>
                     </div>
                     <div class="col-md-12">
                         <label class="form-label fw-semibold">📝 Otros No Patológicos</label>

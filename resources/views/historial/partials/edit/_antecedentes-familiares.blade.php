@@ -17,7 +17,7 @@
                 </div>
             </div>
             <div class="col-md-12">
-                <textarea name="antecedentes_familiares" id="antecedentes_familiares" class="form-control" rows="3" placeholder="Escriba los antecedentes familiares indicando grado de consanguinidad y patología...">{{ old('antecedentes_familiares', $historial->antecedentes_familiares) }}</textarea>
+                <textarea name="antecedentes_familiares" data-autocomplete="antecedentes_familiares" id="antecedentes_familiares" class="form-control" rows="3" placeholder="Escriba los antecedentes familiares indicando grado de consanguinidad y patología...">{{ old('antecedentes_familiares', $historial->antecedentes_familiares) }}</textarea>
             </div>
         </div>
     </div>

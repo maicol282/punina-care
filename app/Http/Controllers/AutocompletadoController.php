@@ -85,6 +85,61 @@ class AutocompletadoController extends Controller
                 'Paracetamol 500mg', 'Ibuprofeno 400mg', 'Amoxicilina 500mg',
                 'Omeprazol 20mg', 'Losartán 50mg', 'Metformina 850mg',
                 'Enalapril 10mg', 'Atorvastatina 20mg', 'Aspirina 100mg'
+            ],
+            'otros_patologicos' => [
+                'Hipertensión arterial', 'Diabetes mellitus tipo 2', 'Asma bronquial',
+                'Hipotiroidismo', 'EPOC', 'Insuficiencia renal crónica',
+                'Cardiopatía isquémica', 'Obesidad', 'Dislipidemia'
+            ],
+            'pulmonales' => [
+                'Varicela', 'Sarampión', 'Hepatitis B', 'COVID-19',
+                'Tuberculosis', 'Neumonía', 'Rubeola', 'Parotiditis', 'No refiere'
+            ],
+            'alergias_patologicas' => [
+                'Penicilina', 'Ibuprofeno', 'AINEs', 'Látex',
+                'Sulfonamidas', 'Mariscos', 'Polvo', 'Ácaros', 'Ninguna'
+            ],
+            'hospitalizaciones' => [
+                'Apendicectomía', 'Colecistectomía', 'Cesárea',
+                'Herniorrafia', 'Laparotomía', 'Ninguna'
+            ],
+            'transfusiones' => [
+                'Ninguna', '1 unidad de glóbulos rojos', '2 unidades de glóbulos rojos',
+                'Transfusión previa hace años'
+            ],
+            'alcohol' => [
+                'No consume', 'Ocasional', '1-2 veces por semana', 'Diario', 'Exconsumidor'
+            ],
+            'tabaquismo' => [
+                'No fuma', 'Exfumador', '5 cigarrillos/día', '10 cigarrillos/día',
+                '20 cigarrillos/día', 'Fumador pasivo'
+            ],
+            'drogas' => [
+                'No refiere', 'Marihuana ocasional', 'Cocaína', 'Exconsumidor'
+            ],
+            'inmunizaciones' => [
+                'BCG', 'Hepatitis B', 'Influenza', 'COVID-19', 'Tétanos',
+                'Sarampión', 'Rubeola', 'Parotiditis', 'Vacunas completas'
+            ],
+            'antecedentes_familiares' => [
+                'Madre: Hipertensión arterial', 'Padre: Diabetes mellitus tipo 2',
+                'Hermano: Asma', 'Abuelo: Cardiopatía', 'No refiere'
+            ],
+            'laboratorio' => [
+                'Hemograma completo', 'Glucosa en ayunas', 'Perfil lipídico',
+                'PCR', 'VSG', 'Examen general de orina', 'Creatinina', 'Transaminasas'
+            ],
+            'estudio_imagen' => [
+                'Rayos X de tórax', 'Ecografía abdominal', 'Ecografía pélvica',
+                'TAC de cráneo', 'RMN de columna', 'Mamografía', 'Electrocardiograma'
+            ],
+            'otros_exploracion' => [
+                'ECG', 'Ecocardiograma', 'Endoscopía digestiva alta',
+                'Colonoscopía', 'Espirometría', 'Test de esfuerzo'
+            ],
+            'observaciones' => [
+                'Paciente colaborador', 'Refiere buena adherencia al tratamiento',
+                'Requiere seguimiento en 7 días', 'Se indica control por consulta externa'
             ]
         ];
         

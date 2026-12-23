@@ -3,7 +3,7 @@
                 <i class="fas fa-comment me-2 text-primary"></i> Observaciones
             </div>
             <div class="card-body">
-                <textarea name="observaciones" class="form-control" rows="2" placeholder="Observaciones adicionales..."></textarea>
+                <textarea name="observaciones" data-autocomplete="observaciones" class="form-control" rows="2" placeholder="Observaciones adicionales..."></textarea>
             </div>
         </div>
 

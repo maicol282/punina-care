@@ -472,6 +472,7 @@
     <!-- 6. Scripts personalizados -->
     <script src="{{ asset('js/custom.js') }}"></script>
     <script src="{{ asset('js/autocompletado-gmail.js') }}"></script>
+    <script src="{{ asset('js/historial-autocomplete.js') }}"></script>
     
     @stack('scripts')
     

@@ -22,7 +22,7 @@
                     </div>
                     <div class="col-md-4">
                         <label class="form-label fw-semibold">Motivo de Consulta <span class="text-danger">*</span></label>
-                        <textarea name="motivo_consulta" class="form-control" rows="2" placeholder="Describa el motivo..." required></textarea>
+                        <textarea name="motivo_consulta" data-autocomplete="motivo_consulta" class="form-control" rows="2" placeholder="Describa el motivo..." required></textarea>
                     </div>
                 </div>
             </div>

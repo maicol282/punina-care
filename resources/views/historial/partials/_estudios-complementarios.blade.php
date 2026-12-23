@@ -21,7 +21,7 @@
                                 <label class="form-label fw-semibold mb-0 small">Laboratorio</label>
                                 <span class="badge bg-light text-muted" id="count-laboratorio">0 archivos</span>
                             </div>
-                            <textarea name="laboratorio" class="form-control form-control-sm mt-1" rows="2" placeholder="Describa los exámenes de laboratorio...">{{ old('laboratorio', $historial->laboratorio ?? '') }}</textarea>
+                            <textarea name="laboratorio" data-autocomplete="laboratorio" class="form-control form-control-sm mt-1" rows="2" placeholder="Describa los exámenes de laboratorio...">{{ old('laboratorio', $historial->laboratorio ?? '') }}</textarea>
                         </div>
                         <div class="col-md-7">
                             <div class="d-flex align-items-center gap-2 mb-1">
@@ -73,7 +73,7 @@
                                 <label class="form-label fw-semibold mb-0 small">Estudio de Imagen</label>
                                 <span class="badge bg-light text-muted" id="count-imagen">0 archivos</span>
                             </div>
-                            <textarea name="estudio_imagen" class="form-control form-control-sm mt-1" rows="2" placeholder="Describa los estudios de imagen...">{{ old('estudio_imagen', $historial->estudio_imagen ?? '') }}</textarea>
+                            <textarea name="estudio_imagen" data-autocomplete="estudio_imagen" class="form-control form-control-sm mt-1" rows="2" placeholder="Describa los estudios de imagen...">{{ old('estudio_imagen', $historial->estudio_imagen ?? '') }}</textarea>
                         </div>
                         <div class="col-md-7">
                             <div class="d-flex align-items-center gap-2 mb-1">
@@ -123,7 +123,7 @@
                                 <label class="form-label fw-semibold mb-0 small">Otros Estudios</label>
                                 <span class="badge bg-light text-muted" id="count-otros">0 archivos</span>
                             </div>
-                            <textarea name="otros_exploracion" class="form-control form-control-sm mt-1" rows="2" placeholder="Describa otros estudios complementarios...">{{ old('otros_exploracion', $historial->otros_exploracion ?? '') }}</textarea>
+                            <textarea name="otros_exploracion" data-autocomplete="otros_exploracion" class="form-control form-control-sm mt-1" rows="2" placeholder="Describa otros estudios complementarios...">{{ old('otros_exploracion', $historial->otros_exploracion ?? '') }}</textarea>
                         </div>
                         <div class="col-md-7">
                             <div class="d-flex align-items-center gap-2 mb-1">
