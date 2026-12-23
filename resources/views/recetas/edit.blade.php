@@ -67,7 +67,24 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fw-semibold">Vía de Administración</label>
-                                <input type="text" name="receta_medicamentos[{{ $index }}][via]" class="form-control form-control-sm" list="listaVias" value="{{ $med['via'] ?? '' }}" placeholder="Seleccionar o escribir...">
+                                <select name="receta_medicamentos[{{ $index }}][via]" class="form-select form-select-sm">
+                                    <option value="">Seleccione</option>
+                                    <option value="Oral" {{ ($med['via'] ?? '') == 'Oral' ? 'selected' : '' }}>Oral</option>
+                                    <option value="Intravenosa" {{ ($med['via'] ?? '') == 'Intravenosa' ? 'selected' : '' }}>Intravenosa</option>
+                                    <option value="Intramuscular" {{ ($med['via'] ?? '') == 'Intramuscular' ? 'selected' : '' }}>Intramuscular</option>
+                                    <option value="Subcutánea" {{ ($med['via'] ?? '') == 'Subcutánea' ? 'selected' : '' }}>Subcutánea</option>
+                                    <option value="Intradérmica" {{ ($med['via'] ?? '') == 'Intradérmica' ? 'selected' : '' }}>Intradérmica</option>
+                                    <option value="Tópica" {{ ($med['via'] ?? '') == 'Tópica' ? 'selected' : '' }}>Tópica</option>
+                                    <option value="Sublingual" {{ ($med['via'] ?? '') == 'Sublingual' ? 'selected' : '' }}>Sublingual</option>
+                                    <option value="Rectal" {{ ($med['via'] ?? '') == 'Rectal' ? 'selected' : '' }}>Rectal</option>
+                                    <option value="Vaginal" {{ ($med['via'] ?? '') == 'Vaginal' ? 'selected' : '' }}>Vaginal</option>
+                                    <option value="Ótica" {{ ($med['via'] ?? '') == 'Ótica' ? 'selected' : '' }}>Ótica</option>
+                                    <option value="Oftálmica" {{ ($med['via'] ?? '') == 'Oftálmica' ? 'selected' : '' }}>Oftálmica</option>
+                                    <option value="Nasal" {{ ($med['via'] ?? '') == 'Nasal' ? 'selected' : '' }}>Nasal</option>
+                                    <option value="Inhalatoria" {{ ($med['via'] ?? '') == 'Inhalatoria' ? 'selected' : '' }}>Inhalatoria</option>
+                                    <option value="Transdérmica" {{ ($med['via'] ?? '') == 'Transdérmica' ? 'selected' : '' }}>Transdérmica</option>
+                                    <option value="Intraarticular" {{ ($med['via'] ?? '') == 'Intraarticular' ? 'selected' : '' }}>Intraarticular</option>
+                                </select>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label fw-semibold">Dosis</label>
@@ -182,7 +199,24 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 <div class="col-md-4">
                     <label class="form-label fw-semibold">Vía de Administración</label>
-                    <input type="text" name="receta_medicamentos[${newIndex}][via]" class="form-control form-control-sm" list="listaVias" placeholder="Seleccionar o escribir...">
+                    <select name="receta_medicamentos[${newIndex}][via]" class="form-select form-select-sm">
+                        <option value="">Seleccione</option>
+                        <option value="Oral">Oral</option>
+                        <option value="Intravenosa">Intravenosa</option>
+                        <option value="Intramuscular">Intramuscular</option>
+                        <option value="Subcutánea">Subcutánea</option>
+                        <option value="Intradérmica">Intradérmica</option>
+                        <option value="Tópica">Tópica</option>
+                        <option value="Sublingual">Sublingual</option>
+                        <option value="Rectal">Rectal</option>
+                        <option value="Vaginal">Vaginal</option>
+                        <option value="Ótica">Ótica</option>
+                        <option value="Oftálmica">Oftálmica</option>
+                        <option value="Nasal">Nasal</option>
+                        <option value="Inhalatoria">Inhalatoria</option>
+                        <option value="Transdérmica">Transdérmica</option>
+                        <option value="Intraarticular">Intraarticular</option>
+                    </select>
                 </div>
                 <div class="col-md-4">
                     <label class="form-label fw-semibold">Dosis</label>
