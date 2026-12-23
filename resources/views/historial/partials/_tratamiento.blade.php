@@ -59,24 +59,24 @@
                 </div>
                 <div class="col-md-2">
                     <label class="form-label fw-semibold">Vía</label>
-                                <select name="receta_medicamentos[0][via]" class="form-select form-select-sm">
-                                    <option value="">Seleccione</option>
-                                    <option value="Oral">Oral</option>
-                                    <option value="Intravenosa">Intravenosa</option>
-                                    <option value="Intramuscular">Intramuscular</option>
-                                    <option value="Subcutánea">Subcutánea</option>
-                                    <option value="Intradérmica">Intradérmica</option>
-                                    <option value="Tópica">Tópica</option>
-                                    <option value="Sublingual">Sublingual</option>
-                                    <option value="Rectal">Rectal</option>
-                                    <option value="Vaginal">Vaginal</option>
-                                    <option value="Ótica">Ótica</option>
-                                    <option value="Oftálmica">Oftálmica</option>
-                                    <option value="Nasal">Nasal</option>
-                                    <option value="Inhalatoria">Inhalatoria</option>
-                                    <option value="Transdérmica">Transdérmica</option>
-                                    <option value="Intraarticular">Intraarticular</option>
-                                </select>
+                    <select name="receta_medicamentos[0][via]" class="form-select form-select-sm">
+                        <option value="">Seleccione</option>
+                        <option value="Oral">Oral</option>
+                        <option value="Intravenosa">Intravenosa</option>
+                        <option value="Intramuscular">Intramuscular</option>
+                        <option value="Subcutánea">Subcutánea</option>
+                        <option value="Intradérmica">Intradérmica</option>
+                        <option value="Tópica">Tópica</option>
+                        <option value="Sublingual">Sublingual</option>
+                        <option value="Rectal">Rectal</option>
+                        <option value="Vaginal">Vaginal</option>
+                        <option value="Ótica">Ótica</option>
+                        <option value="Oftálmica">Oftálmica</option>
+                        <option value="Nasal">Nasal</option>
+                        <option value="Inhalatoria">Inhalatoria</option>
+                        <option value="Transdérmica">Transdérmica</option>
+                        <option value="Intraarticular">Intraarticular</option>
+                    </select>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label fw-semibold">Dosis</label>
@@ -106,11 +106,6 @@
                     <input type="text" name="receta_medicamentos[0][advertencias]" class="form-control form-control-sm" placeholder="Ej: Tomar con alimentos, no conducir...">
                 </div>
             </div>
-        </div>
-        <label class="form-label fw-semibold">Advertencias para este medicamento</label>
-        <input type="text" name="receta_medicamentos[0][advertencias]" class="form-control form-control-sm" placeholder="Ej: Tomar con alimentos, no conducir...">
-    </div>
-</div>
         </div>
     </div>
 
