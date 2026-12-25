@@ -133,6 +133,18 @@ class PacienteController extends Controller
             'precio_consulta' => 'nullable|numeric|min:0',
         ]);
 
+        // No actualizar campos de facturación desde aquí (se hacen en el módulo de Facturación)
+        unset(
+            $validated['ruc'],
+            $validated['razon_social'],
+            $validated['direccion_fiscal'],
+            $validated['telefono_facturacion'],
+            $validated['email_facturacion'],
+            $validated['obligado_contabilidad'],
+            $validated['contribuyente_especial'],
+            $validated['agente_retencion'],
+            $validated['precio_consulta']
+        );
         $paciente->update($validated);
 
         return redirect()->route('pacientes.show', $paciente)

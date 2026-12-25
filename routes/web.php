@@ -239,6 +239,15 @@ Route::get('/pacientes/exportar-facturacion', [App\Http\Controllers\PacienteCont
     Route::delete('/estudios-adjuntos/{id}', [HistorialClinicoController::class, 'eliminarArchivo'])->name('estudios.eliminar');
     Route::get('/estudios-adjuntos/{id}/descargar', [HistorialClinicoController::class, 'descargarArchivo'])->name('estudios.descargar');
 
+
+    // =====================================================================
+    // 13.5 FACTURACIÓN (módulo aparte)
+    // =====================================================================
+    Route::prefix('facturacion')->name('facturacion.')->group(function () {
+        Route::get('/', [App\Http\Controllers\FacturacionController::class, 'index'])->name('index');
+        Route::get('/{paciente}/edit', [App\Http\Controllers\FacturacionController::class, 'edit'])->name('edit');
+        Route::put('/{paciente}', [App\Http\Controllers\FacturacionController::class, 'update'])->name('update');
+    });
     // =====================================================================
     // 14. REPORTES PDF
     // =====================================================================

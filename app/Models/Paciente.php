@@ -16,7 +16,8 @@ class Paciente extends Model
         'pais', 'provincia', 'ciudad', 'ruc', 'razon_social',
         'direccion_fiscal', 'telefono_facturacion', 'email_facturacion',
         'obligado_contabilidad', 'contribuyente_especial', 'agente_retencion',
-        'observaciones'
+        'observaciones',
+        'facturar_a', 'facturacion_nombre', 'facturacion_cedula', 'facturacion_parentesco'
     ];
 
     protected $encryptable = [
@@ -31,6 +32,9 @@ class Paciente extends Model
         'direccion_fiscal',
         'telefono_facturacion',
         'email_facturacion',
+        'facturacion_nombre',
+        'facturacion_cedula',
+        'facturacion_parentesco',
     ];
 
     protected $casts = [

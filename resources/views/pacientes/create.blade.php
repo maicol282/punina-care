@@ -26,8 +26,6 @@
                 </div>
             </div>
 
-            @include('pacientes.partials.create._facturacion')
-
             <div class="row mt-4">
                 <div class="col-12 text-end">
                     <a href="{{ route('pacientes.index') }}" class="btn btn-secondary">

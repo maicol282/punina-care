@@ -120,6 +120,14 @@
                 </a>
             </li>
             @endrole           
+            @role('Administrador|Enfermero|Recepcionista')
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('facturacion.*') ? 'active' : '' }}" href="{{ route('facturacion.index') }}">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <span>Facturación</span>
+                </a>
+            </li>
+            @endrole
  
                         @role('Administrador|Médico')
             <li class="nav-item">
