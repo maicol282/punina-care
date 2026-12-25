@@ -188,6 +188,25 @@ class SeguridadDashboardController extends Controller
             ->get()
             ->groupBy('doctor'); // Agrupar por doctor para facilitar la vista
 
+        // ============ GANANCIAS ============
+        $totalFacturado = Cita::sum('precio');
+        $totalCobrado = Cita::where('pagado', true)->sum('precio');
+        $totalPendiente = $totalFacturado - $totalCobrado;
+        $citasPagadas = Cita::where('pagado', true)->count();
+        $citasPendientes = Cita::where(function ($q) {
+            $q->where('pagado', false)->orWhereNull('pagado');
+        })->count();
+
+        $gananciasPorMes = Cita::select(
+            DB::raw('DATE_FORMAT(fecha_hora, "%Y-%m") as mes'),
+            DB::raw('SUM(precio) as facturado'),
+            DB::raw('SUM(CASE WHEN pagado = 1 THEN precio ELSE 0 END) as cobrado')
+        )
+            ->where('fecha_hora', '>=', now()->subMonths(12))
+            ->groupBy('mes')
+            ->orderBy('mes')
+            ->get();
+
         return view('seguridad.dashboard', compact(
             'totalPacientes',
             'totalHistoriales',
@@ -205,7 +224,13 @@ class SeguridadDashboardController extends Controller
             'actividadReciente',
             'pacientesPorCiudad',
             'pacientesPorProvincia',
-            'cie10PorDoctor'
+            'cie10PorDoctor',
+            'totalFacturado',
+            'totalCobrado',
+            'totalPendiente',
+            'citasPagadas',
+            'citasPendientes',
+            'gananciasPorMes'
         ));
     }
         public function exportarExcel()
