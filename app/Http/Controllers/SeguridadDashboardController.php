@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Paciente;
 use App\Models\HistorialClinico;
 use App\Models\Seguimiento;
+use App\Models\Cita;
 use App\Models\Diagnostico;
 use App\Models\User;
 use Carbon\Carbon;
