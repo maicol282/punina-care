@@ -160,6 +160,7 @@ class HistorialClinicoController extends Controller
                 $request->merge(["diagnosticos" => [], "generar_receta" => "0"]);
             }
         }
+            $historial->facturacion_lista = $request->boolean("facturacion_lista");
             $historial->save();
 
             
@@ -457,6 +458,7 @@ class HistorialClinicoController extends Controller
             }
         }
                         
+            $historial->facturacion_lista = $request->boolean("facturacion_lista");
             $historial->save();
 
             // Actualizar Diagnósticos

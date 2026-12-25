@@ -22,6 +22,9 @@
                                 @if($loop->first)
                                     <span class="badge bg-warning text-dark ms-2">Última consulta</span>
                                 @endif
+                                @if($historial->facturacion_lista)
+                                    <span class="badge bg-warning text-dark ms-2">Listo para facturación</span>
+                                @endif
                             </div>
                             <div>
                                 <span class="badge bg-{{ $loop->first ? 'light' : 'secondary' }} text-dark me-2">
