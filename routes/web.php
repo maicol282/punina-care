@@ -9,6 +9,7 @@ use App\Http\Controllers\{
     SeguimientoController,
     ReporteController,
     CitaController,
+    CalendarioCitaController,
     AdjuntoController,
     UsuarioController,
     RecetaController,
@@ -199,11 +200,28 @@ Route::get('/pacientes/exportar-facturacion', [App\Http\Controllers\PacienteCont
     // =====================================================================
     // 10. CITAS
     // =====================================================================
-    Route::get('/citas', [CitaController::class, 'index'])->name('citas.index');
-    Route::get('/citas/eventos', [CitaController::class, 'getEventos'])->name('citas.eventos');
-    Route::post('/citas', [CitaController::class, 'store'])->name('citas.store');
-    Route::put('/citas/{seguimiento}', [CitaController::class, 'update'])->name('citas.update');
-    Route::delete('/citas/{seguimiento}', [CitaController::class, 'destroy'])->name('citas.destroy');
+    Route::get('/citas', [CalendarioCitaController::class, 'index'])->name('citas.index');
+    Route::get('/citas/eventos', [CalendarioCitaController::class, 'getEventos'])->name('citas.eventos');
+    Route::post('/citas', [CalendarioCitaController::class, 'store'])->name('citas.store');
+    Route::put('/citas/{seguimiento}', [CalendarioCitaController::class, 'update'])->name('citas.update');
+    Route::delete('/citas/{seguimiento}', [CalendarioCitaController::class, 'destroy'])->name('citas.destroy');
+
+    // =====================================================================
+    // 10.5 CITAS MÉDICAS (con pago)
+    // =====================================================================
+    Route::prefix('citas-medicas')->name('citas.medicas.')->group(function () {
+        Route::get('/', [CitaController::class, 'index'])->name('index');
+        Route::get('/create', [CitaController::class, 'create'])->name('create');
+        Route::post('/', [CitaController::class, 'store'])->name('store');
+        Route::get('/{cita}', [CitaController::class, 'show'])->name('show');
+        Route::get('/{cita}/edit', [CitaController::class, 'edit'])->name('edit');
+        Route::put('/{cita}', [CitaController::class, 'update'])->name('update');
+        Route::delete('/{cita}', [CitaController::class, 'destroy'])->name('destroy');
+        Route::post('/{cita}/cobrar', [CitaController::class, 'cobrar'])->name('cobrar');
+        Route::post('/{cita}/iniciar', [CitaController::class, 'iniciar'])->name('iniciar');
+        Route::post('/{cita}/finalizar', [CitaController::class, 'finalizar'])->name('finalizar');
+        Route::post('/{cita}/cancelar', [CitaController::class, 'cancelar'])->name('cancelar');
+    });
 
     // =====================================================================
     // 11. CIE-10
@@ -251,6 +269,7 @@ Route::get('/pacientes/exportar-facturacion', [App\Http\Controllers\PacienteCont
     // =====================================================================
     // 14. REPORTES PDF
     // =====================================================================
+
     Route::prefix('reportes')->name('reportes.')->group(function () {
         Route::get('/paciente/{paciente}', [ReporteController::class, 'historialPaciente'])->name('paciente');
         Route::get('/historial/{historial}', [ReporteController::class, 'historialUnico'])->name('historial');

@@ -131,6 +131,81 @@
     </div>
 </div>
 
+
+<!-- Tarjetas de Ganancias -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card shadow h-100 py-2" style="border-left: 4px solid #0d6efd;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            <i class="fas fa-file-invoice-dollar me-1"></i> Total Facturado
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">${{ number_format($totalFacturado, 2) }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-file-invoice-dollar fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card shadow h-100 py-2" style="border-left: 4px solid #198754;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                            <i class="fas fa-hand-holding-usd me-1"></i> Total Cobrado
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">${{ number_format($totalCobrado, 2) }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-hand-holding-usd fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card shadow h-100 py-2" style="border-left: 4px solid #f39c12;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                            <i class="fas fa-hourglass-half me-1"></i> Total Pendiente
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">${{ number_format($totalPendiente, 2) }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-hourglass-half fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card shadow h-100 py-2" style="border-left: 4px solid #6f42c1;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-purple text-uppercase mb-1">
+                            <i class="fas fa-calendar-check me-1"></i> Citas (Pagadas / Pendientes)
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $citasPagadas }} / {{ $citasPendientes }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-calendar-check fa-2x text-gray-300"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- Gráficos principales - Fila 1 -->
 <div class="row mb-4">
     <div class="col-lg-8">
@@ -183,6 +258,24 @@
     </div>
 </div>
 
+
+<!-- Gráfico de Ganancias -->
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">
+                    <i class="fas fa-chart-bar me-2"></i> Ganancias por Mes (últimos 12 meses)
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-area" style="height: 350px;">
+                    <canvas id="gananciasChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- Gráficos principales - Fila 2 -->
 <div class="row mb-4">
     <div class="col-lg-6">
@@ -553,5 +646,31 @@
         }
         @endif
     });
+
+        // ===== GRÁFICO DE GANANCIAS POR MES =====
+        const ctxGanancias = document.getElementById('gananciasChart');
+        if (ctxGanancias) {
+            const gananciasData = @json($gananciasPorMes);
+            const meses = gananciasData.map(g => g.mes);
+            const facturado = gananciasData.map(g => parseFloat(g.facturado));
+            const cobrado = gananciasData.map(g => parseFloat(g.cobrado));
+
+            new Chart(ctxGanancias.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: meses,
+                    datasets: [
+                        { label: 'Facturado', data: facturado, backgroundColor: 'rgba(13, 110, 253, 0.6)', borderColor: '#0d6efd', borderWidth: 1 },
+                        { label: 'Cobrado', data: cobrado, backgroundColor: 'rgba(25, 135, 84, 0.6)', borderColor: '#198754', borderWidth: 1 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top' } },
+                    scales: { y: { beginAtZero: true, ticks: { callback: v => '$' + v } } }
+                }
+            });
+        }
 </script>
 @endpush

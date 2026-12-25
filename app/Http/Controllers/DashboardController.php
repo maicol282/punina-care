@@ -136,6 +136,37 @@ try {
             return $item;
         });
     
+        // ===== GANANCIAS =====
+        $totalFacturado = Cita::sum('precio');
+        $totalCobrado = Cita::where('pagado', true)->sum('precio');
+        $totalPendiente = $totalFacturado - $totalCobrado;
+        $citasPagadas = Cita::where('pagado', true)->count();
+        $citasPendientes = Cita::where(function ($q) {
+            $q->where('pagado', false)->orWhereNull('pagado');
+        })->count();
+
+        $gananciasPorMes = Cita::select(
+            DB::raw('DATE_FORMAT(fecha_hora, "%Y-%m") as mes'),
+            DB::raw('SUM(precio) as facturado'),
+            DB::raw('SUM(CASE WHEN pagado = 1 THEN precio ELSE 0 END) as cobrado')
+        )
+            ->where('fecha_hora', '>=', now()->subMonths(12))
+            ->groupBy('mes')
+            ->orderBy('mes')
+            ->get();
+
+        $gananciasPorMedico = Cita::select(
+            'medico_id',
+            DB::raw('COUNT(*) as citas'),
+            DB::raw('SUM(precio) as facturado'),
+            DB::raw('SUM(CASE WHEN pagado = 1 THEN precio ELSE 0 END) as cobrado')
+        )
+            ->with('medico')
+            ->groupBy('medico_id')
+            ->orderByDesc('facturado')
+            ->limit(5)
+            ->get();
+
     return view('dashboard', compact(
         'totalPacientes',
         'totalHistoriales',
@@ -149,9 +180,16 @@ try {
         'topMedicos',
         'topDiagnosticos',
         'consultasPorEspecialidad',
-        'topCie10'
+        'topCie10',
         'pacientesPorCiudad',    
-        'pacientesPorProvincia'
+        'pacientesPorProvincia',
+        'totalFacturado',
+        'totalCobrado',
+        'totalPendiente',
+        'citasPagadas',
+        'citasPendientes',
+        'gananciasPorMes',
+        'gananciasPorMedico'
     ));
 }
 }
