@@ -455,6 +455,13 @@
                     'columna' => 'Columna',
                     'pelvis' => 'Pelvis',
                     'axilas' => 'Axilas',
+                    'ojos' => 'Ojos',
+                    'oidos' => 'Oídos',
+                    'nariz' => 'Nariz',
+                    'boca' => 'Boca',
+                    'orofaringe' => 'Oro-faringe',
+                    'miembros_superiores' => 'Miembros superiores',
+                    'miembros_inferiores' => 'Miembros inferiores'
                     'mamas' => 'Mamas'
                 ];
                 $tieneHallazgos = false;

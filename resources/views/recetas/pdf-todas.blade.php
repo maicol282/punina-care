@@ -118,7 +118,7 @@
                     @if(!empty($med['cantidad']))
                     <tr>
                         <td><strong>Cantidad:</strong></td>
-                        <td>{{ $med['cantidad'] }}</td>
+                        <td>{{ $med['cantidad'] }} ({{ \App\Helpers\NumeroALetras::convertir($med['cantidad']) }})</td>
                     </tr>
                     @endif
                     @if(!empty($med['advertencias']))

@@ -521,7 +521,7 @@
                                 @if(!empty($med['cantidad']))
                                 <div class="detalle-row">
                                     <span class="detalle-label">Cantidad</span>
-                                    <span class="detalle-value">{{ $med['cantidad'] }}</span>
+                                    <span class="detalle-value">{{ $med['cantidad'] }} ({{ \App\Helpers\NumeroALetras::convertir($med['cantidad']) }})</span>
                                 </div>
                                 @endif
                                 @if(!empty($med['advertencias']))
