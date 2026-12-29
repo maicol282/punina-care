@@ -4,187 +4,140 @@
     <meta charset="utf-8">
     <title>Historial Clínico - {{ $historial->paciente->nombre_completo }}</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'DejaVu Sans', sans-serif;
             font-size: 11px;
-            line-height: 1.4;
-            margin: 15px;
-            color: #333;
+            line-height: 1.5;
+            margin: 20px;
+            color: #1f2937;
+            background: #fff;
         }
         .header {
             text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #2c3e50;
-            padding-bottom: 10px;
+            margin-bottom: 22px;
+            border-bottom: 3px solid #1a5276;
+            padding-bottom: 12px;
+        }
+        .header-brand {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #1a5276;
+            text-transform: uppercase;
+            margin-bottom: 4px;
         }
         .header h1 {
-            font-size: 20px;
-            color: #2c3e50;
+            font-size: 22px;
+            color: #1a5276;
             margin: 0;
+            letter-spacing: 2px;
         }
         .header p {
             font-size: 10px;
-            color: #666;
-            margin: 5px 0;
+            color: #64748b;
+            margin-top: 4px;
         }
         .info-section {
-            background: #f5f5f5;
-            padding: 10px 12px;
-            margin-bottom: 15px;
-            border-radius: 5px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
         }
         .info-section h6 {
-            font-size: 12px;
-            font-weight: bold;
+            font-size: 11px;
+            font-weight: 700;
             margin-bottom: 10px;
-            color: #2c3e50;
+            color: #1a5276;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 4px;
         }
-        .info-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .info-table td {
-            padding: 4px;
-            vertical-align: top;
-        }
-        .label {
-            font-weight: bold;
-            width: 20%;
-        }
+        .info-table { width: 100%; border-collapse: collapse; }
+        .info-table td { padding: 5px 6px; vertical-align: top; }
+        .label { font-weight: 700; width: 20%; color: #334155; }
         .section {
-            margin-bottom: 15px;
+            margin-bottom: 18px;
             page-break-inside: avoid;
         }
         .section-title {
-            background: #3498db;
-            color: white;
-            padding: 6px 10px;
+            background: #1a5276;
+            color: #fff;
+            padding: 6px 12px;
             font-size: 11px;
-            font-weight: bold;
+            font-weight: 700;
             margin-bottom: 10px;
             border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
-        .section-title-green {
-            background: #27ae60;
-        }
-        .section-title-orange {
-            background: #f39c12;
-        }
-        .section-title-red {
-            background: #e74c3c;
-        }
+        .section-title-green { background: #27ae60; }
+        .section-title-orange { background: #f39c12; }
+        .section-title-red { background: #c0392b; }
         .data-table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 10px;
+            border-radius: 6px;
+            overflow: hidden;
         }
         .data-table td {
-            padding: 6px;
+            padding: 7px 8px;
             vertical-align: top;
-            border: 1px solid #e0e0e0;
-            background: #fafafa;
+            border: 1px solid #e2e8f0;
+            background: #fff;
         }
-        .grid-2 {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .grid-2 td {
-            padding: 6px;
-            vertical-align: top;
-            width: 50%;
-            border: 1px solid #e0e0e0;
-            background: #fafafa;
-        }
-        .grid-3 {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .grid-3 td {
-            padding: 6px;
-            vertical-align: top;
-            width: 33.33%;
-            border: 1px solid #e0e0e0;
-            background: #fafafa;
-        }
-        .grid-4 {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        .grid-4 td {
-            padding: 6px;
-            vertical-align: top;
-            width: 25%;
-            border: 1px solid #e0e0e0;
-            background: #fafafa;
-        }
+        .data-table tr:nth-child(even) td { background: #f8fafc; }
+        .grid-2, .grid-3, .grid-4 { width: 100%; border-collapse: collapse; }
+        .grid-2 td { padding: 7px; vertical-align: top; width: 50%; border: 1px solid #e2e8f0; background: #fff; }
+        .grid-3 td { padding: 7px; vertical-align: top; width: 33.33%; border: 1px solid #e2e8f0; background: #fff; }
+        .grid-4 td { padding: 7px; vertical-align: top; width: 25%; border: 1px solid #e2e8f0; background: #fff; }
         .field-label {
-            font-weight: bold;
+            font-weight: 700;
             font-size: 9px;
-            color: #555;
+            color: #64748b;
             display: block;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
-        .field-value {
-            font-size: 10px;
-            color: #333;
-            word-break: break-word;
-        }
+        .field-value { font-size: 10px; color: #1f2937; word-break: break-word; }
         .firma {
             margin-top: 30px;
             text-align: center;
-            border-top: 1px solid #ddd;
+            border-top: 1px solid #e2e8f0;
             padding-top: 20px;
         }
-        hr {
-            margin: 10px 0;
-        }
+        hr { margin: 10px 0; border: none; border-top: 1px solid #e2e8f0; }
         .badge {
-            background: #2c3e50;
-            color: white;
+            background: #1a5276;
+            color: #fff;
             padding: 2px 8px;
-            border-radius: 3px;
+            border-radius: 10px;
             font-size: 9px;
             display: inline-block;
             margin-bottom: 5px;
         }
-        .badge-green {
-            background: #27ae60;
-        }
-        .badge-red {
-            background: #e74c3c;
-        }
-        .badge-orange {
-            background: #f39c12;
-        }
-        .badge-blue {
-            background: #3498db;
-        }
-        .page-break {
-            page-break-before: always;
-        }
-        .text-center {
-            text-align: center;
-        }
+        .badge-green { background: #d4edda; color: #155724; }
+        .badge-red { background: #f8d7da; color: #721c24; }
+        .badge-orange { background: #fff3cd; color: #856404; }
+        .badge-blue { background: #d1ecf1; color: #0c5460; }
+        .page-break { page-break-before: always; }
+        .text-center { text-align: center; }
         .alert-danger {
-            background: linear-gradient(135deg, #ffe6e6 0%, #ffcccc 100%);
-            border-left: 4px solid #e74c3c;
+            background: #fef2f2;
+            border-left: 4px solid #c0392b;
             padding: 8px 12px;
             margin-bottom: 15px;
             border-radius: 4px;
         }
-        .alert-danger strong {
-            color: #e74c3c;
-        }
+        .alert-danger strong { color: #c0392b; }
         .familiar-badge {
             display: inline-block;
-            background: #3498db;
-            color: white;
+            background: #d1ecf1;
+            color: #0c5460;
             padding: 2px 10px;
             border-radius: 12px;
             font-size: 9px;
@@ -192,13 +145,14 @@
         }
     </style>
 </head>
+</head>
 <body>
 
 <!-- ==================== HEADER ==================== -->
 <div class="header">
+    <div class="header-brand">PUNINA CARE</div>
     <h1>HISTORIAL CLÍNICO</h1>
-    <p>Sistema de Gestión Médica</p>
-    <p>Fecha de emisión: {{ date('d/m/Y H:i:s') }}</p>
+    <p>Generado el {{ date('d/m/Y H:i:s') }} · Historial #{{ $historial->id }}</p>
 </div>
 
 <!-- ==================== DATOS DEL PACIENTE ==================== -->
