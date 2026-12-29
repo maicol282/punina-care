@@ -9,7 +9,11 @@ class CalendarioCitaController extends Controller
 {
     public function index()
     {
-        return view('citas.index');
+        $historiales = \App\Models\HistorialClinico::with('paciente')
+            ->orderBy('fecha_consulta', 'desc')
+            ->get();
+
+        return view('citas.index', compact('historiales'));
     }
 
     public function getEventos()
