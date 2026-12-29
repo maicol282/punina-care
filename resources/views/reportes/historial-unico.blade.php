@@ -461,7 +461,7 @@
                     'boca' => 'Boca',
                     'orofaringe' => 'Oro-faringe',
                     'miembros_superiores' => 'Miembros superiores',
-                    'miembros_inferiores' => 'Miembros inferiores'
+                    'miembros_inferiores' => 'Miembros inferiores',
                     'mamas' => 'Mamas'
                 ];
                 $tieneHallazgos = false;
