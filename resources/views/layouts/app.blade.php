@@ -466,21 +466,21 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     
     <!-- 2. SEGUNDO: jQuery UI (depende de jQuery) -->
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script defer src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
     
     <!-- 3. TERCERO: Bootstrap JS (depende de jQuery) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     
     <!-- 4. SweetAlert2 -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     
     <!-- 5. Select2 JS (depende de jQuery) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
     
     <!-- 6. Scripts personalizados -->
-    <script src="{{ asset('js/custom.js') }}"></script>
-    <script src="{{ asset('js/autocompletado-gmail.js') }}"></script>
-    <script src="{{ asset('js/historial-autocomplete.js') }}"></script>
+    <script defer src="{{ asset('js/custom.js') }}"></script>
+    <script defer src="{{ asset('js/autocompletado-gmail.js') }}"></script>
+    <script defer src="{{ asset('js/historial-autocomplete.js') }}"></script>
     
     @stack('scripts')
     
@@ -965,7 +965,7 @@ document.addEventListener('keydown', function(event) {
 });
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
